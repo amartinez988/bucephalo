@@ -13,29 +13,31 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 4px;
+  background: #222;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #333;
 }
 
 /* Selection color */
 ::selection {
-  background: rgba(251, 191, 36, 0.3);
+  background: rgba(247, 37, 133, 0.3);
   color: white;
 }
 
@@ -44,7 +46,12 @@ body {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Gradient text animation */
+/* Canvas container */
+canvas {
+  display: block;
+}
+
+/* Gradient animation */
 @keyframes gradient-shift {
   0%, 100% {
     background-position: 0% 50%;
@@ -57,4 +64,9 @@ body {
 .animate-gradient {
   background-size: 200% 200%;
   animation: gradient-shift 8s ease infinite;
+}
+
+/* Glow effect */
+.glow {
+  filter: drop-shadow(0 0 30px rgba(247, 37, 133, 0.3));
 }
